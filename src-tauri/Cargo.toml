@@ -1,0 +1,30 @@
+[package]
+name = "shinri-hub"
+version = "26.12.7195"
+description = "Shinri Hub launcher (Rust/Tauri Linux build)"
+authors = ["Shinri Trial"]
+edition = "2021"
+rust-version = "1.92"
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["tray-icon", "image-png"] }
+tauri-plugin-dialog = "2"
+tauri-plugin-single-instance = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+reqwest = { version = "0.12", default-features = false, features = ["rustls-tls", "json", "blocking"] }
+sha2 = "0.10"
+xz2 = "0.1"
+chrono = { version = "0.4", default-features = false, features = ["clock"] }
+open = "5"
+dirs = "6"
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
